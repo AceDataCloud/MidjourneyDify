@@ -6,7 +6,13 @@ Generate images with Midjourney, edit or describe existing images, and retrieve 
 
 ## 1. Install
 
-Install [Midjourney](https://marketplace.dify.ai/plugin/acedatacloud/midjourney) from Dify Marketplace. For a local install, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/MidjourneyDify/releases/latest) and choose **Plugins → Install Plugins → Local Package** if your workspace supports local packages.
+### Install from Dify Marketplace
+
+Open [Midjourney](https://marketplace.dify.ai/plugin/acedatacloud/midjourney) in Dify Marketplace, select **Install**, and choose your workspace.
+
+### Install a local package
+
+If your workspace allows local packages, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/MidjourneyDify/releases/latest). In Dify, choose **Plugins → Install Plugins → Local Package** and upload the file.
 
 The plugin needs outbound HTTPS access to `api.acedata.cloud`.
 
