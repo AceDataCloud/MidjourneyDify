@@ -30,8 +30,6 @@ The plugin needs outbound HTTPS access to `api.acedata.cloud`.
 
 4. For a separate key created through **Manage Keys**, give it a name, such as `Dify`. Set expiration and usage/API restrictions only as needed, then click **Create**. Return to the key list or application card and copy the key. If **Allowed APIs** is enabled, include both the generation and task-query APIs used here: `/midjourney/imagine`, `/midjourney/tasks`.
 
-![Create an optional separate key](https://raw.githubusercontent.com/AceDataCloud/MidjourneyDify/69ee2ae3ebc005adad09872690b9808df3609505/_assets/tutorial/create-api-key-en.png)
-
 Copy only the token string. Do not add `Bearer `, quotation marks, or the screenshot's redacted characters. A platform management token (for example, a `platform-...` token) is not the generation API key this plugin expects. Confirm service access and a sufficient balance before the first run.
 
 ## 3. Authorize Midjourney in Dify
