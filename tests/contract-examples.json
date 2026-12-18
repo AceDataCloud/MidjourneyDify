@@ -10,7 +10,11 @@
     "body": {
       "version": "8.2",
       "async": true
-    }
+    },
+    "absent": [
+      "thinking",
+      "draft"
+    ]
   },
   {
     "name": "midjourney_edits-2",
@@ -101,5 +105,184 @@
       ]
     },
     "read_only": true
+  },
+  {
+    "name": "midjourney-imagine-v9-fast-thinking-hd",
+    "tool": "midjourney_imagine",
+    "inputs": {
+      "prompt": "An origami crane",
+      "version": "9",
+      "mode": "fast",
+      "hd": true,
+      "thinking": true
+    },
+    "method": "POST",
+    "path": "/midjourney/imagine",
+    "body": {
+      "version": "9",
+      "mode": "fast",
+      "hd": true,
+      "thinking": true,
+      "async": true
+    },
+    "absent": [
+      "draft"
+    ]
+  },
+  {
+    "name": "midjourney-imagine-v9-relax-draft",
+    "tool": "midjourney_imagine",
+    "inputs": {
+      "prompt": "An origami crane",
+      "version": "9",
+      "mode": "relax",
+      "draft": true
+    },
+    "method": "POST",
+    "path": "/midjourney/imagine",
+    "body": {
+      "version": "9",
+      "mode": "relax",
+      "draft": true,
+      "async": true
+    },
+    "absent": [
+      "thinking"
+    ]
+  },
+  {
+    "name": "midjourney-imagine-v82-turbo-quality",
+    "tool": "midjourney_imagine",
+    "inputs": {
+      "prompt": "An origami crane",
+      "version": "8.2",
+      "mode": "turbo",
+      "quality": "2"
+    },
+    "method": "POST",
+    "path": "/midjourney/imagine",
+    "body": {
+      "version": "8.2",
+      "mode": "turbo",
+      "quality": "2",
+      "async": true
+    },
+    "absent": [
+      "thinking",
+      "draft"
+    ]
+  },
+  {
+    "name": "midjourney-imagine-v9-reject-turbo",
+    "tool": "midjourney_imagine",
+    "inputs": {
+      "prompt": "An origami crane",
+      "version": "9",
+      "mode": "turbo"
+    },
+    "error": true
+  },
+  {
+    "name": "midjourney-imagine-v9-reject-quality",
+    "tool": "midjourney_imagine",
+    "inputs": {
+      "prompt": "An origami crane",
+      "version": "9",
+      "quality": "2"
+    },
+    "error": true
+  },
+  {
+    "name": "midjourney-imagine-v9-reject-thinking-draft",
+    "tool": "midjourney_imagine",
+    "inputs": {
+      "prompt": "An origami crane",
+      "version": "9",
+      "thinking": true,
+      "draft": true
+    },
+    "error": true
+  },
+  {
+    "name": "midjourney-imagine-v82-reject-v9-option",
+    "tool": "midjourney_imagine",
+    "inputs": {
+      "prompt": "An origami crane",
+      "version": "8.2",
+      "thinking": true
+    },
+    "error": true
+  },
+  {
+    "name": "midjourney-imagine-v9-prompt-reject-draft-thinking",
+    "tool": "midjourney_imagine",
+    "inputs": {
+      "prompt": "An origami crane --v 9 --draft",
+      "thinking": true
+    },
+    "error": true
+  },
+  {
+    "name": "midjourney-imagine-v9-prompt-reject-quality",
+    "tool": "midjourney_imagine",
+    "inputs": {
+      "prompt": "An origami crane --q 2",
+      "version": "9"
+    },
+    "error": true
+  },
+  {
+    "name": "midjourney-imagine-v9-prompt-version",
+    "tool": "midjourney_imagine",
+    "inputs": {
+      "prompt": "An origami crane --v 9",
+      "draft": true
+    },
+    "method": "POST",
+    "path": "/midjourney/imagine",
+    "body": {
+      "prompt": "An origami crane --v 9",
+      "version": "8.2",
+      "draft": true,
+      "async": true
+    }
+  },
+  {
+    "name": "midjourney-imagine-old-version-override",
+    "tool": "midjourney_imagine",
+    "inputs": {
+      "version": "9",
+      "prompt": "An origami crane --version 8.2",
+      "mode": "turbo"
+    },
+    "method": "POST",
+    "path": "/midjourney/imagine",
+    "body": {
+      "version": "9",
+      "mode": "turbo",
+      "async": true
+    },
+    "absent": [
+      "thinking",
+      "draft"
+    ]
+  },
+  {
+    "name": "midjourney-imagine-v9-thinking-off-override",
+    "tool": "midjourney_imagine",
+    "inputs": {
+      "version": "9",
+      "prompt": "An origami crane --thinking 0",
+      "thinking": true,
+      "draft": true
+    },
+    "method": "POST",
+    "path": "/midjourney/imagine",
+    "body": {
+      "version": "9",
+      "thinking": true,
+      "draft": true,
+      "async": true
+    }
   }
 ]

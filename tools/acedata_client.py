@@ -531,4 +531,29 @@ def adapt_parameters(tool: str, params: dict[str, Any], endpoint: dict[str, Any]
 def finalize_payload(
     tool: str, body: dict[str, Any], values: dict[str, Any], endpoint: dict[str, Any]
 ) -> dict[str, Any]:
+    if tool != "midjourney_imagine" or body.get("action") != "generate":
+        return body
+
+    # Imagine gives prompt flags precedence over their structured equivalents.
+    prompt = body.get("prompt")
+    if not isinstance(prompt, str):
+        return body  # The request schema checks prompt types.
+    version_flag = re.search(r"(?:^|\s)--v(?:ersion)?\s+(\d+(?:\.\d+)?)(?=\s|$)", prompt)
+    version = version_flag.group(1) if version_flag else body.get("version")
+    if version != "9":
+        if body.get("thinking") or body.get("draft"):
+            raise ValueError("Choose version 9 for Thinking or Draft.")
+        return body
+
+    thinking_flag = re.search(r"(?:^|\s)--thinking(?:\s+(0|1))?(?=\s|$)", prompt, re.I)
+    thinking = thinking_flag.group(1) != "0" if thinking_flag else body.get("thinking")
+    draft = body.get("draft") or re.search(r"(?:^|\s)--draft(?=\s|$)", prompt, re.I)
+    if thinking and draft:
+        raise ValueError("Choose either Thinking or Draft for V9.")
+    if body.get("mode") == "turbo" or re.search(r"(?:^|\s)--turbo(?=\s|$)", prompt, re.I):
+        raise ValueError("V9 supports fast and relax modes.")
+    if body.get("quality") is not None or re.search(
+        r"(?:^|\s)--q(?:uality)?(?=\s|$)", prompt, re.I
+    ):
+        raise ValueError("V9 uses HD for resolution. Leave Quality empty.")
     return body

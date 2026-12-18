@@ -65,7 +65,9 @@ Select **Midjourney Imagine** and set these fields. Leave unmentioned optional f
 A teal ceramic cube on a cream background, studio product photograph --ar 1:1
 ```
 
-Choose **Midjourney Imagine**. The prompt includes `--ar 1:1`, and **Version** is `8.2`. Transformations such as upscale or variation need the image ID from an earlier result; they are separate billable actions.
+This example uses the default **Version** `8.2`. For V9, select `9` in **Midjourney Imagine** and choose `fast` or `relax`. You can enable **Thinking** or **Draft**. Leave **Quality** empty and use **HD** for a higher-resolution generation. Version, mode and options affect the price. [Service pricing](https://platform.acedata.cloud/services/d87e5e99-b797-4ade-9e73-b896896b0461?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)
+
+Upscales and variations use the image ID from an earlier result and are billed separately.
 
 ![Fill the generation or search parameters](https://raw.githubusercontent.com/AceDataCloud/MidjourneyDify/69ee2ae3ebc005adad09872690b9808df3609505/_assets/tutorial/03-configure.png)
 

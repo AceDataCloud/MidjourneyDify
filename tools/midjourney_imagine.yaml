@@ -31,10 +31,9 @@ parameters:
     en_US: Mode
     zh_Hans: 模式
   human_description:
-    en_US: Generation mode.
-    zh_Hans: API 运行模式，可选值为 `fast`（快速）、`relax`（放松）或 `turbo`（极速）。V8.2 支持三种模式；V8.1 目前仅支持
-      `fast` 和 `relax`。
-  llm_description: Generation mode.
+    en_US: V9 and V8.1 support fast and relax. V8.2 also supports turbo.
+    zh_Hans: V9 和 V8.1 支持 fast 和 relax，V8.2 还支持 turbo。
+  llm_description: Choose fast or relax for V9 or V8.1. V8.2 also supports turbo.
   default: fast
   options:
   - value: fast
@@ -136,17 +135,19 @@ parameters:
     en_US: Version
     zh_Hans: 版本
   human_description:
-    en_US: Midjourney model version. V8 is the latest with HD and quality 4 support.
-    zh_Hans: Midjourney 模型版本，可选 `'8.2'`、`'8.1'`、`'8'`、`'7'`、`'6.1'`、`'6'` 或 `'5.2'`。推荐使用最新版本
-      `'8.2'`。
-  llm_description: Midjourney model version. V8 is the latest with HD and quality
-    4 support.
+    en_US: Choose 9 for V9 generation. The default version is 8.2.
+    zh_Hans: 选择 9 使用 V9 生成，默认版本为 8.2。
+  llm_description: Set version to 9 for V9 generation. The default is 8.2.
   default: '8.2'
   options:
   - value: '8.2'
     label:
       en_US: '8.2'
       zh_Hans: '8.2'
+  - value: '9'
+    label:
+      en_US: '9'
+      zh_Hans: '9'
   - value: '8.1'
     label:
       en_US: '8.1'
@@ -179,10 +180,31 @@ parameters:
     en_US: HD Mode
     zh_Hans: HD 高清
   human_description:
-    en_US: Enable HD mode for 2K resolution output (V8 only, costs 4x).
-    zh_Hans: 是否启用 HD 高清出图。V8.2 支持 HD；V8.1 的 SD 出图约消耗 0.8 GPU 分钟，HD（2K）约消耗 1.3 GPU
-      分钟。V8.0 Alpha 的 HD 规则不同。
-  llm_description: Enable HD mode for 2K resolution output (V8 only, costs 4x).
+    en_US: Request high-resolution output on supported versions, including V9, V8.2 and V8.1. HD pricing depends on the version and operation.
+    zh_Hans: V9、V8.2 和 V8.1 均可请求高清输出，HD 价格取决于所选版本及操作。
+  llm_description: Request HD output on a supported version. HD pricing varies by version and operation.
+- name: thinking
+  type: boolean
+  required: false
+  form: form
+  label:
+    en_US: Thinking
+    zh_Hans: 思考模式
+  human_description:
+    en_US: Enable V9 thinking for generation. Choose either Thinking or Draft.
+    zh_Hans: 启用 V9 思考模式。思考模式和草稿模式只能选其一。
+  llm_description: Enable V9 thinking for generation. Use it separately from Draft.
+- name: draft
+  type: boolean
+  required: false
+  form: form
+  label:
+    en_US: Draft
+    zh_Hans: 草稿模式
+  human_description:
+    en_US: Generate a V9 draft sheet of 24 previews. Choose either Draft or Thinking.
+    zh_Hans: 使用 V9 生成含 24 张预览图的草稿图板。草稿模式和思考模式只能选其一。
+  llm_description: Request a V9 draft sheet with 24 previews. Use it separately from Thinking.
 - name: quality
   type: string
   required: false
@@ -191,10 +213,9 @@ parameters:
     en_US: Quality
     zh_Hans: 画质
   human_description:
-    en_US: Image quality level.
-    zh_Hans: 图像生成质量参数。V8.2 支持 `--quality` / `--q`；不支持在 V8.1 中使用 `--quality` / `--q`，请改用
-      `hd` 获得更高分辨率。
-  llm_description: Image quality level.
+    en_US: Set quality on supported versions such as V8.2. For V9 and V8.1, leave this field empty and use HD for higher resolution.
+    zh_Hans: V8.2 等支持质量参数的版本可填写此项。使用 V9 或 V8.1 时留空，需要更高分辨率可启用 HD。
+  llm_description: Use quality only on versions that support it. V9 and V8.1 use HD for higher resolution.
 - name: style_reference
   type: boolean
   required: false
