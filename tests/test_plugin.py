@@ -248,6 +248,19 @@ def test_actual_tool_returns_compatible_variables_and_terminal_media(monkeypatch
     assert len([m for m in messages if m.type.value in ["image", "link"]]) == int(complete)
 
 
+def test_imagine_picker_matches_supported_versions_and_offers_v9_options():
+    definition = yaml.safe_load(Path("tools/midjourney_imagine.yaml").read_text())
+    parameters = {param["name"]: param for param in definition["parameters"]}
+    endpoint = ENDPOINTS["midjourney_imagine"]
+    versions = [option["value"] for option in parameters["version"]["options"]]
+    assert versions == endpoint["schema"]["properties"]["version"]["enum"]
+    assert "9" in versions and parameters["version"]["default"] == "8.2"
+    for name in ("thinking", "draft"):
+        assert parameters[name]["type"] == "boolean"
+        assert not parameters[name]["required"] and not parameters[name].get("default")
+        assert endpoint["properties"][name] == {"type": "boolean"}
+
+
 CASES = json.loads(Path("tests/contract-examples.json").read_text())
 
 

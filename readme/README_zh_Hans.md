@@ -65,7 +65,9 @@ Dify 只粘贴复制出的 Token 字符串，不加 `Bearer `、引号或截图�
 A teal ceramic cube on a cream background, studio product photograph --ar 1:1
 ```
 
-选择 **Midjourney Imagine**，提示词包含 `--ar 1:1`，版本为 `8.2`。放大或变体需要先前结果中的图片 ID，属于独立的付费操作。
+本例使用默认版本 `8.2`。如需 V9，在 **Midjourney Imagine** 中选择版本 `9`，模式选 `fast` 或 `relax`。**思考模式**和**草稿模式**可择一启用。将 **Quality（质量）**留空，需要更高分辨率时启用 **HD**。版本、模式和所选参数都会影响价格。[服务价格](https://platform.acedata.cloud/services/d87e5e99-b797-4ade-9e73-b896896b0461?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)
+
+放大或变体需要上一次结果的图片 ID，每次操作单独计费。
 
 ![填写实际参数](https://raw.githubusercontent.com/AceDataCloud/MidjourneyDify/69ee2ae3ebc005adad09872690b9808df3609505/_assets/tutorial/03-configure.png)
 
